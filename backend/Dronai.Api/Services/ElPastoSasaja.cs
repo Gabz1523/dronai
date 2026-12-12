@@ -8,6 +8,7 @@ namespace Dronai.Api.Services;
 /// «boundary» sąsaja su išorine sistema „El. pašto serveris“.
 /// Jei appsettings.json nurodytas SMTP serveris, laiškai siunčiami juo. Kitaip (kūrimo ir demonstravimo aplinkoje)
 /// kiekvienas laiškas įrašomas į aplanką „SiunciamiLaiskai“ ir į žurnalą, kad siuntimą būtų galima patikrinti.
+/// Debesyje failai neišlieka, todėl ten visas laiškas įrašomas tik į žurnalą.
 /// </summary>
 public class ElPastoSasaja(IConfiguration config, IWebHostEnvironment env, ILogger<ElPastoSasaja> logger)
 {
@@ -16,6 +17,12 @@ public class ElPastoSasaja(IConfiguration config, IWebHostEnvironment env, ILogg
         var host = config["Smtp:Host"];
         if (string.IsNullOrWhiteSpace(host))
         {
+            if (!env.IsDevelopment())
+            {
+                logger.LogInformation("El. laiškas → {Gavejas} | {Tema}\n{Turinys}", gavejas, tema, turinys);
+                return;
+            }
+
             logger.LogInformation("El. laiškas → {Gavejas} | {Tema}", gavejas, tema);
             var dir = Path.Combine(env.ContentRootPath, "SiunciamiLaiskai");
             Directory.CreateDirectory(dir);

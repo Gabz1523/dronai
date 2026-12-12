@@ -2,14 +2,22 @@ using Dronai.Api.Data;
 using Dronai.Api.Model;
 using Dronai.Api.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Debesyje prievadą nurodo aplinkos kintamasis PORT; vietoje naudojamas launchSettings.json adresas
+if (Environment.GetEnvironmentVariable("PORT") is { Length: > 0 } prievadas)
+    builder.WebHost.UseUrls($"http://0.0.0.0:{prievadas}");
+
 // Model: EF Core + PostgreSQL
 builder.Services.AddDbContext<DronaiDbContext>(o =>
-    o.UseNpgsql(builder.Configuration.GetConnectionString("Dronai")));
+    o.UseNpgsql(DbPrisijungimas.Eilute(builder.Configuration, builder.Environment)));
+
+// Slapukų šifravimo raktai laikomi duomenų bazėje, kad prisijungimas galiotų ir serverį paleidus iš naujo
+builder.Services.AddDataProtection().SetApplicationName("dronai").PersistKeysToDbContext<DronaiDbContext>();
 
 // Autentifikacija: ASP.NET Core Identity slaptažodžių maiša + slapukas (PA „Prisijungti prie paskyros“)
 builder.Services.AddScoped<IPasswordHasher<PrisijungesNaudotojas>, PasswordHasher<PrisijungesNaudotojas>>();
@@ -19,6 +27,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         o.Cookie.Name = "dronai.sesija";
         o.Cookie.HttpOnly = true;
         o.Cookie.SameSite = SameSiteMode.Lax;
+        if (!builder.Environment.IsDevelopment()) o.Cookie.SecurePolicy = CookieSecurePolicy.Always;
         o.ExpireTimeSpan = TimeSpan.FromDays(7);
         o.SlidingExpiration = true;
         o.Events.OnRedirectToLogin = c => { c.Response.StatusCode = StatusCodes.Status401Unauthorized; return Task.CompletedTask; };
