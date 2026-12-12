@@ -1,0 +1,14 @@
+# PostgreSQL duomenų bazė kūrimui ir demonstracijai: docker compose up -d
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: dronai
+      POSTGRES_USER: dronai
+      POSTGRES_PASSWORD: dronai
+    ports:
+      - "5432:5432"
+    volumes:
+      - dronai-db:/var/lib/postgresql/data
+volumes:
+  dronai-db:

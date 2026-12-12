@@ -1,0 +1,8 @@
+bin/
+obj/
+node_modules/
+backend/Dronai.Api/wwwroot/
+*.user
+.vs/
+.vscode/
+backend/Dronai.Api/SiunciamiLaiskai/
