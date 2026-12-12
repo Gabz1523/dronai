@@ -1,0 +1,25 @@
+# Konteineris debesiai (Vercel): viename serveryje ASP.NET Core API ir sukompiliuota naudotojo sąsaja.
+
+# 1. Naudotojo sąsaja (vite rezultatą įrašo į ../backend/Dronai.Api/wwwroot)
+FROM node:22-slim AS frontend
+WORKDIR /src/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+# 2. Serveris
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS backend
+WORKDIR /src/backend/Dronai.Api
+COPY backend/Dronai.Api/Dronai.Api.csproj ./
+RUN dotnet restore
+COPY backend/Dronai.Api/ ./
+COPY --from=frontend /src/backend/Dronai.Api/wwwroot ./wwwroot
+RUN dotnet publish -c Release --no-restore -o /app
+
+# 3. Vykdymo aplinka
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+WORKDIR /app
+COPY --from=backend /app ./
+ENV PORT=80
+ENTRYPOINT ["dotnet", "Dronai.Api.dll"]

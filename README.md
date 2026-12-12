@@ -54,6 +54,23 @@ Reikia: .NET 8 SDK, Node.js 20+, PostgreSQL 16 (arba Docker).
    ```
    Atidarykite http://localhost:5080. Pirmą kartą paleidus lentelės sukuriamos pagal `Db/schema.sql` ir užpildomos `Db/seed.sql` duomenimis.
 
+### Komandos darbas per GitHub
+
+1. Pirmą kartą: `git clone https://github.com/Gabz1523/dronai.git`, tada „Paleidimas“ žingsniai. Kiekvieno vietinė duomenų bazė atskira.
+2. Naujas darbas: `git switch main`, `git pull`, `git switch -c vardas-ka-daro`.
+3. Baigus: `git add .`, `git commit -m "Ką pakeičiau"`, `git push -u origin vardas-ka-daro` ir GitHub puslapyje sukurti „Pull request“ į `main`.
+
+Kad būtų galima įkelti pakeitimus, repozitorijos savininkas turi pakviesti per Settings → Collaborators.
+
+### Svetainė internete (Vercel + Neon)
+
+Vercel iš `main` šakos pagal `Dockerfile.vercel` surenka konteinerį (serveris ir naudotojo sąsaja kartu). Duomenų bazė – Neon,
+prijungta per Vercel „Storage“; prisijungimas gaunamas iš aplinkos kintamojo `DATABASE_URL_UNPOOLED` arba `DATABASE_URL`, kode jo nėra.
+Lentelės ir testiniai duomenys sukuriami per pirmą paleidimą. Laiškai, jei nenurodytas SMTP serveris, rašomi į Vercel žurnalą („Logs“).
+Be lankytojų serveris užmiega: pirmas atidarymas lėtesnis, o priminimai išsiunčiami jam pabudus.
+
+### Kūrimo režimas ir duomenų atkūrimas
+
 Kūrimo režimas: paleidus serverį, `cd frontend && npm run dev` – sąsaja http://localhost:5173, `/api` užklausos persiunčiamos į serverį.
 
 Duomenų atkūrimas prieš demonstraciją (ištrina ir iš naujo sukuria lenteles bei testinius duomenis; datos skaičiuojamos nuo šiandienos):

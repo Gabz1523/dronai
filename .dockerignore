@@ -1,0 +1,9 @@
+.git
+.vs
+.vscode
+**/node_modules
+**/bin
+**/obj
+**/.env*
+backend/Dronai.Api/wwwroot
+backend/Dronai.Api/SiunciamiLaiskai

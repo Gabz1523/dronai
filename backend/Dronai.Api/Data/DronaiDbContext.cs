@@ -1,5 +1,6 @@
 using System.Text;
 using Dronai.Api.Model;
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Dronai.Api.Data;
@@ -9,7 +10,7 @@ namespace Dronai.Api.Data;
 /// «Entity» klasės su schemos lentelėmis: lentelių ir stulpelių vardai – klasių ir savybių vardai snake_case formatu,
 /// o ryšiai aprašomi pagal esybių klasių diagramos asociacijas.
 /// </summary>
-public class DronaiDbContext(DbContextOptions<DronaiDbContext> options) : DbContext(options)
+public class DronaiDbContext(DbContextOptions<DronaiDbContext> options) : DbContext(options), IDataProtectionKeyContext
 {
     // Piloto profilio valdymo posistemė
     public DbSet<PrisijungesNaudotojas> Naudotojai => Set<PrisijungesNaudotojas>();
@@ -41,6 +42,9 @@ public class DronaiDbContext(DbContextOptions<DronaiDbContext> options) : DbCont
     public DbSet<Remejas> Remejai => Set<Remejas>();
     public DbSet<RemejoPrizas> RemejoPrizai => Set<RemejoPrizas>();
     public DbSet<Sezonas> Sezonai => Set<Sezonas>();
+
+    // Techninė lentelė: prisijungimo slapukų šifravimo raktai (sukuria DbInit)
+    public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
     // Schemoje (Db/schema.sql) laiko stulpeliai yra TIMESTAMP be laiko juostos, o Laikas.Dabar grąžina Kind = Unspecified
     protected override void ConfigureConventions(ModelConfigurationBuilder c)
