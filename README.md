@@ -15,25 +15,6 @@ Realizuoti visi 26 panaudojimo atvejai (5 posistemės), 37 «boundary» langai p
 Technologijos (ataskaitos 1.3 poskyris): C# / .NET 8, ASP.NET Core 8 Web API, ASP.NET Core Identity (PasswordHasher) + slapukai,
 EF Core 8 + Npgsql, BackgroundService (priminimai), PostgreSQL 16, React 18 + TypeScript (Vite) + React Router, Open-Meteo API.
 
-## Struktūra (MVC)
-
-```
-backend/Dronai.Api/
-  Controllers/   «control» klasės – po vieną kiekvienai analizės «control» klasei; metodai pavadinti pagal sekų diagramų žingsnius
-  Model/         «Entity» klasės (EF Core), sugrupuotos pagal posistemes; Busenos.cs – išvardijimų reikšmės
-  Services/      ElPastoSasaja + LaiskoSablonas («boundary» į el. pašto serverį), OroPrognoziuSasaja («boundary» į Open-Meteo),
-                 RezultatuSiuntimoValdiklis, PriminimuSiuntimoDarbas (foninis darbas), DabartinisNaudotojas, Laikas
-  Data/          DronaiDbContext (lentelių ir ryšių susiejimas), DbInit (schemos sukūrimas paleidžiant)
-  Db/schema.sql  duomenų bazės schema (ataskaitos 4.2 poskyris)
-  Db/seed.sql    testiniai duomenys
-frontend/src/
-  langai/        «boundary» langai (React komponentai); navigacija.ts – visi langai, maršrutai ir meniu pagal navigavimo planą
-  components/    bendri sąsajos elementai (antraštė su meniu, lango rėmelis, lentelės, pranešimai)
-  naudotojas.tsx prisijungusio naudotojo būsena
-```
-
-Kiekvieno lango apačioje parašyta, kuriai posistemei jis priklauso ir koks jo «boundary» pavadinimas.
-
 ## Paleidimas
 
 Reikia: .NET 8 SDK, Node.js 20+, PostgreSQL 16 (arba Docker).
