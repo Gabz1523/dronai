@@ -1,6 +1,6 @@
 # Dronų lenktynės – informacinė sistema
 
-KTU „Informacinių sistemų pagrindai“ (P170B114) komandinis projektas, 4 laboratorinis darbas (realizacija).
+KTU „Informacinių sistemų pagrindai“ (P170B114) komandinis projektas, 4 laboratorinis darbas.
 Realizuoti visi 26 panaudojimo atvejai (5 posistemės), 37 «boundary» langai pagal navigavimo planą,
 22 «control» valdikliai ir 21 duomenų bazės lentelė. Ataskaitos 4 skyrius aprašo architektūrą, DB schemą ir langus.
 
@@ -93,20 +93,20 @@ Visų paskyrų slaptažodis: **Dronai2026!**
 
 | El. paštas | Vardas | Vaidmuo |
 |---|---|---|
-| lukas@dronai.lt | Lukas (SkyFox) | pilotas |
-| mantas@dronai.lt | Mantas (Orbit) | pilotas |
-| egle@dronai.lt | Eglė (Volt) | pilotas |
-| tomas@dronai.lt | Tomas (Nitro) | pilotas |
-| ruta@dronai.lt | Rūta (Pixel, privatus profilis) | pilotas |
-| dovydas@dronai.lt | Dovydas (Comet, naujas pilotas) | pilotas |
-| jonas@dronai.lt | Jonas Jonaitis | organizatorius |
-| rasa@dronai.lt | Rasa Mockutė | organizatorius |
-| simona@dronai.lt, karolis@dronai.lt | Simona, Karolis | savanoriai (teisėja, laiko matuotojas) |
+| lukas@motorudumas.lt | Lukas (SkyFox) | pilotas |
+| mantas@motorudumas.lt | Mantas (Orbit) | pilotas |
+| egle@motorudumas.lt | Eglė (Volt) | pilotas |
+| tomas@motorudumas.lt | Tomas (Nitro) | pilotas |
+| ruta@motorudumas.lt | Rūta (Pixel, privatus profilis) | pilotas |
+| dovydas@motorudumas.lt | Dovydas (Comet, naujas pilotas) | pilotas |
+| jonas@motorudumas.lt | Jonas Jonaitis | organizatorius |
+| rasa@motorudumas.lt | Rasa Mockutė | organizatorius |
+| simona@motorudumas.lt, karolis@motorudumas.lt | Simona, Karolis | savanoriai (teisėja, laiko matuotojas) |
 | marius@propeleris.lt, ieva@fpvcentras.lt, tadas@baterija.lt, greta@skrydis.lt | rėmėjai | rėmėjas |
-| paulius@dronai.lt | Paulius | naudotojas be papildomo vaidmens |
+| paulius@motorudumas.lt | Paulius | naudotojas be papildomo vaidmens |
 
 Testiniai duomenys: sezonai „2026 pavasaris“ (archyvuotas), „2026 ruduo“ (pasibaigęs, fondas nepaskirstytas) ir „2026–2027 žiema“ (aktyvus);
-trasos „Kauno arena“, „Vilniaus angaras“ ir „Klaipėdos uostas“ (remontuojama); 13 lenktynių – įvykusios, vykstanti „Žiemos taurė #1“ ir artėjančios.
+trasos „Kauno arena“(remontuojama), „Vilniaus angaras“ ir „Klaipėdos uostas“; 13 lenktynių – įvykusios, vykstanti „Žiemos taurė #1“ ir artėjančios.
 
 ## Demonstracija pagal sekų diagramas
 
