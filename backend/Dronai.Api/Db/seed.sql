@@ -5,21 +5,21 @@
 
 -- ---------------------------------------------------------------- Naudotojai ir vaidmenys
 INSERT INTO prisijunges_naudotojas (id, el_pastas, vardas, pavarde, telefonas, registracijos_data, aktyvus, slaptazodzio_hash, naujienlaiskio_prenumerata) VALUES
- (1,  'lukas@dronai.lt',      'Lukas',   'Petrauskas',    '+37061100001', '2025-09-12', TRUE, 'AQAAAAIAAYagAAAAEKd28udn+4aXV+ZKad7cUl1BA53nLRZvMtQFXFLtthgA716EFIpQOOKvHSf3L0GaDA==',  TRUE),
- (2,  'mantas@dronai.lt',     'Mantas',  'Vaitkus',       '+37061100002', '2025-10-03', TRUE, 'AQAAAAIAAYagAAAAEJpmZV/IrnPER8IBo05gt1ikTwOBvv2cyNyRRYhHdo/LNz1Q0fabvPOcXQD1+Zv9rw==',  TRUE),
- (3,  'egle@dronai.lt',       'Eglė',    'Jankauskienė',  NULL,           '2026-01-20', TRUE, 'AQAAAAIAAYagAAAAEMzTaA7Z8ht+A7IZRaPmts9X90hXjvK4Tx6Vavxv+XPYsbe81hu06/CJjkwfBdpGsA==',  FALSE),
- (4,  'tomas@dronai.lt',      'Tomas',   'Kazlauskas',    '+37061100004', '2026-02-11', TRUE, 'AQAAAAIAAYagAAAAEIDmI5WGbJmo0I9HDlgnjTZOo3M1hsDS/iQgvPZOFt40FNhzO9eadHv/iMJZlWBZRQ==',  TRUE),
- (5,  'ruta@dronai.lt',       'Rūta',    'Stankevičiūtė', NULL,           '2026-08-30', TRUE, 'AQAAAAIAAYagAAAAEH3ugpwgmxV+zuJ4h+vKGjlNLvuxzj2je6pLxHuesSwu+zMhzX1NWiwLQK9qnx09rw==',  FALSE),
- (6,  'jonas@dronai.lt',      'Jonas',   'Jonaitis',      '+37061100006', '2025-06-01', TRUE, 'AQAAAAIAAYagAAAAEIY5soRZMPFhUd9CuPMxEVRKjfSKmAHsMbJqujcw+/9f+86nOUe8GGH9HlQM3yE9xg==',  TRUE),
+ (1,  'lukas@motorudumas.lt',      'Lukas',   'Petrauskas',    '+37061100001', '2025-09-12', TRUE, 'AQAAAAIAAYagAAAAEKd28udn+4aXV+ZKad7cUl1BA53nLRZvMtQFXFLtthgA716EFIpQOOKvHSf3L0GaDA==',  TRUE),
+ (2,  'mantas@motorudumas.lt',     'Mantas',  'Vaitkus',       '+37061100002', '2025-10-03', TRUE, 'AQAAAAIAAYagAAAAEJpmZV/IrnPER8IBo05gt1ikTwOBvv2cyNyRRYhHdo/LNz1Q0fabvPOcXQD1+Zv9rw==',  TRUE),
+ (3,  'egle@motorudumas.lt',       'Eglė',    'Jankauskienė',  NULL,           '2026-01-20', TRUE, 'AQAAAAIAAYagAAAAEMzTaA7Z8ht+A7IZRaPmts9X90hXjvK4Tx6Vavxv+XPYsbe81hu06/CJjkwfBdpGsA==',  FALSE),
+ (4,  'tomas@motorudumas.lt',      'Tomas',   'Kazlauskas',    '+37061100004', '2026-02-11', TRUE, 'AQAAAAIAAYagAAAAEIDmI5WGbJmo0I9HDlgnjTZOo3M1hsDS/iQgvPZOFt40FNhzO9eadHv/iMJZlWBZRQ==',  TRUE),
+ (5,  'ruta@motorudumas.lt',       'Rūta',    'Stankevičiūtė', NULL,           '2026-08-30', TRUE, 'AQAAAAIAAYagAAAAEH3ugpwgmxV+zuJ4h+vKGjlNLvuxzj2je6pLxHuesSwu+zMhzX1NWiwLQK9qnx09rw==',  FALSE),
+ (6,  'jonas@motorudumas.lt',      'Jonas',   'Jonaitis',      '+37061100006', '2025-06-01', TRUE, 'AQAAAAIAAYagAAAAEIY5soRZMPFhUd9CuPMxEVRKjfSKmAHsMbJqujcw+/9f+86nOUe8GGH9HlQM3yE9xg==',  TRUE),
  (7,  'marius@propeleris.lt', 'Marius',  'Kairys',        '+37061100007', '2026-02-20', TRUE, 'AQAAAAIAAYagAAAAEOLxNjjTVTfNBna0euvZ0yT6vh+zgxgC1mpGehA7+IMHhxdBUpAqqIlRO79bb/CQHg==',  FALSE),
  (8,  'ieva@fpvcentras.lt',   'Ieva',    'Jonaitė',       NULL,           '2026-02-25', TRUE, 'AQAAAAIAAYagAAAAEIOxI4jLhVYHIwpotHj6fW666mGLoNA5ET5wqSGYCfZRAwnaC0WqYy1jV+7v8wkAVg==',  FALSE),
  (9,  'tadas@baterija.lt',    'Tadas',   'Rimkus',        NULL,           '2026-03-01', TRUE, 'AQAAAAIAAYagAAAAEPxR0l4W0dM06PFEmXFHHMPU3dq64/Se6oWrfnl+IYKR5pcBZMNQXGnk09Iu/eV/yg==',  FALSE),
  (10, 'greta@skrydis.lt',     'Greta',   'Balčiūnė',      NULL,           '2026-09-02', TRUE, 'AQAAAAIAAYagAAAAEISsF+yiBxaW9fNb7LgvnlCVdQKN1N+QXn678qCGTIljKKLQUWJgmUnf9wvMl6HZbg==', FALSE),
- (11, 'simona@dronai.lt',     'Simona',  'Lukšė',         '+37061100011', '2025-11-15', TRUE, 'AQAAAAIAAYagAAAAEORXKVKPtw4G3HrUtxpZ6VZRtfochQk+F7l0cNpK03VOU+MTSki0+m60sNXcTHdb9w==', TRUE),
- (12, 'karolis@dronai.lt',    'Karolis', 'Žukas',         NULL,           '2026-04-04', TRUE, 'AQAAAAIAAYagAAAAEM6VK4Xx+8etKXDZRJ5fSzU0XQ5STe9omMu2SSZ2mZJ2WY9tsXE9JJqn6aXzF4Palg==', FALSE),
- (13, 'rasa@dronai.lt',       'Rasa',    'Mockutė',       '+37061100013', '2025-07-07', TRUE, 'AQAAAAIAAYagAAAAELEV27Ig8PVodmgkB35csgZpdSCAEO8U/5lxzfiWqlKSleiNBuUHGuzv2ihvrzRMmg==', FALSE),
- (14, 'paulius@dronai.lt',    'Paulius', 'Navickas',      NULL,           CURRENT_DATE - 10, TRUE, 'AQAAAAIAAYagAAAAEO8mn56hkLFsUYtBs12wiFJGF9vD5GVcSyTvO881eNMvr5gkLzyE8qtBOcSMx6gM+g==', FALSE),
- (15, 'dovydas@dronai.lt',    'Dovydas', 'Urbonas',       NULL,           CURRENT_DATE - 30, TRUE, 'AQAAAAIAAYagAAAAEPxdFT/99wFSb2AisgfsAC+WjwkXpTzZ3lR4fxY5cfUHM6IoskcTnCgv3K+VEp23ZQ==', FALSE);
+ (11, 'simona@motorudumas.lt',     'Simona',  'Lukšė',         '+37061100011', '2025-11-15', TRUE, 'AQAAAAIAAYagAAAAEORXKVKPtw4G3HrUtxpZ6VZRtfochQk+F7l0cNpK03VOU+MTSki0+m60sNXcTHdb9w==', TRUE),
+ (12, 'karolis@motorudumas.lt',    'Karolis', 'Žukas',         NULL,           '2026-04-04', TRUE, 'AQAAAAIAAYagAAAAEM6VK4Xx+8etKXDZRJ5fSzU0XQ5STe9omMu2SSZ2mZJ2WY9tsXE9JJqn6aXzF4Palg==', FALSE),
+ (13, 'rasa@motorudumas.lt',       'Rasa',    'Mockutė',       '+37061100013', '2025-07-07', TRUE, 'AQAAAAIAAYagAAAAELEV27Ig8PVodmgkB35csgZpdSCAEO8U/5lxzfiWqlKSleiNBuUHGuzv2ihvrzRMmg==', FALSE),
+ (14, 'paulius@motorudumas.lt',    'Paulius', 'Navickas',      NULL,           CURRENT_DATE - 10, TRUE, 'AQAAAAIAAYagAAAAEO8mn56hkLFsUYtBs12wiFJGF9vD5GVcSyTvO881eNMvr5gkLzyE8qtBOcSMx6gM+g==', FALSE),
+ (15, 'dovydas@motorudumas.lt',    'Dovydas', 'Urbonas',       NULL,           CURRENT_DATE - 30, TRUE, 'AQAAAAIAAYagAAAAEPxdFT/99wFSb2AisgfsAC+WjwkXpTzZ3lR4fxY5cfUHM6IoskcTnCgv3K+VEp23ZQ==', FALSE);
 
 INSERT INTO pilotas (id, naudotojo_id, slapyvardis, regionas, lygis, profilio_matomumas, pageidaujamas_priminimo_budas) VALUES
  (1, 1,  'SkyFox', 'Kaunas',   'Profesionalas', 'Viešas',   'Svetainėje'),
